@@ -9,7 +9,7 @@ const srv=http.createServer((req,res)=>{
   res.end(g?gz:raw);
 });
 const wss=new WebSocketServer({server:srv,maxPayload:512});
-const IDS=['magnet','root','mercy','volt','sera','speedy','rain','glover','timo','joker','bunny','luna','assassin'],KEYS=['U','j','k','l'];
+const IDS=['magnet','root','mercy','volt','sera','speedy','rain','glover','timo','joker','bunny','luna','assassin','skibidi','hoho'],KEYS=['U','j','k','l'];
 const SKN={sera:['xmas'],magnet:['tree'],root:['santa']};
 let wait=null;
 const send=(w,o)=>{if(w&&w.readyState===1)w.send(JSON.stringify(o))};
