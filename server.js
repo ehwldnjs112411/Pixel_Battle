@@ -10,7 +10,7 @@ const srv=http.createServer((req,res)=>{
 });
 const wss=new WebSocketServer({server:srv,maxPayload:512});
 const IDS=['magnet','root','mercy','volt','sera','speedy','rain','glover','timo','joker','bunny','luna','assassin','skibidi','hoho'],KEYS=['U','j','k','l'];
-const SKN={sera:['xmas'],magnet:['tree'],root:['santa']};
+const SKN={speedy:['gd'],skibidi:['gd'],bunny:['gd'],sera:['xmas'],magnet:['tree'],root:['santa']};
 let wait=null;
 const send=(w,o)=>{if(w&&w.readyState===1)w.send(JSON.stringify(o))};
 const drop=w=>{if(wait===w)wait=null;if(w.peer){send(w.peer,{t:'left'});w.peer.peer=null;w.peer=null}};
