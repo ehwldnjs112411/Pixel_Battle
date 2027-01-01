@@ -1,4 +1,4 @@
-// 픽셀 배틀 매칭 서버: 게임 페이지 서빙 + 대기열 + 입력 중계 (락스텝 방식)
+// 배틀월드 매칭 서버: 게임 페이지 서빙 + 대기열 + 입력 중계 (락스텝 방식)
 const http=require('http'),fs=require('fs'),path=require('path'),zlib=require('zlib'),{randomInt}=require('crypto'),{WebSocketServer}=require('ws');
 const PORT=process.env.PORT||3000;
 const raw=fs.readFileSync(path.join(__dirname,'index.html')),gz=zlib.gzipSync(raw,{level:9});
@@ -9,8 +9,8 @@ const srv=http.createServer((req,res)=>{
   res.end(g?gz:raw);
 });
 const wss=new WebSocketServer({server:srv,maxPayload:512});
-const IDS=['magnet','root','mercy','volt','sera','speedy','rain','glover','timo','joker','bunny','luna','assassin','skibidi','hoho','fly'],KEYS=['U','j','k','l'];
-const SKN={speedy:['gd'],skibidi:['gd'],bunny:['gd'],sera:['xmas'],magnet:['tree'],root:['santa']};
+const IDS=['magnet','root','mercy','volt','sera','speedy','rain','glover','timo','joker','bunny','luna','assassin','skibidi','hoho','fly','ghost'],KEYS=['U','j','k','l'];
+const SKN={mercy:['dv'],volt:['dv'],timo:['dv'],speedy:['gd'],skibidi:['gd'],bunny:['gd'],sera:['xmas'],magnet:['tree'],root:['santa']};
 let wait=null;
 const send=(w,o)=>{if(w&&w.readyState===1)w.send(JSON.stringify(o))};
 const drop=w=>{if(wait===w)wait=null;if(w.peer){send(w.peer,{t:'left'});w.peer.peer=null;w.peer=null}};
